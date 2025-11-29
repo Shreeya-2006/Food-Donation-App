@@ -17,9 +17,9 @@ app.use(cors());
 app.use(express.json());
 
 // Load rate limiter configuration from environment variables
-const RATE_LIMIT_WINDOW_MS = parseInt(process.env.RATE_LIMIT_WINDOW_MS) || 15 * 60 * 1000; // Default: 15 minutes
-const RATE_LIMIT_MAX = parseInt(process.env.RATE_LIMIT_MAX) || 100; // Default: 100 requests per window
-const AUTH_RATE_LIMIT_MAX = parseInt(process.env.AUTH_RATE_LIMIT_MAX) || 5; // Default: 5 requests per window
+const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000; // 1 hour window
+const RATE_LIMIT_MAX = 1000; // 1000 requests/hour
+const AUTH_RATE_LIMIT_MAX = 1000; // 1000 auth requests/hour
 
 // Global API rate limiter
 const apiLimiter = rateLimit({
@@ -39,10 +39,10 @@ const authLimiter = rateLimit({
 });
 
 // Apply global rate limiter to all API routes
-app.use('/api', apiLimiter);
+// app.use('/api', apiLimiter);
 
 // Apply auth-specific rate limiter to auth routes
-app.use('/api/auth', authLimiter);
+// app.use('/api/auth', authLimiter);
 
 // Example route
 app.get('/', (req, res) => {
